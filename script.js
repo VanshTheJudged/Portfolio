@@ -1,5 +1,19 @@
 const projects = [
   {
+    title: "DeadDrop",
+    images: [
+      "DeadDrop1.png",
+      "DeadDrop2.png"
+    ],
+    tags: ["Fullstack", "Express.js", "Node.js", "MongoDB"],
+    description: "DeadDrop is a minimal anonymous messaging service. Messages are encrypted, never stored permanently, and vanish after being seen.",
+    keyFeatures: [
+      "Integrated 256-bit AES encryption and QR code-based key sharing, securing data transfer across 2 channels (web and mobile).",
+      "Created and deployed a secure messaging platform with 100% message deletion on retrieval, ensuring complete one-time delivery.",
+      "Achieved over 95% reduction in user metadata storage by eliminating login/signup, creating a fully anonymous experience."
+    ]
+  },
+  {
     title: "Real Estate API",
     images: ["Realmg1.jpg", "Realmg2.jpg"],
     tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Postman"],
