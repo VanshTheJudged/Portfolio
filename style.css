@@ -216,7 +216,7 @@ p { text-wrap: pretty; }
 }
 
 .eyebrow, .hero-label, .stat-label, .timeline-date, .chip,
-.proficiency-exp, .skill-bar-label, .footer-note, .footer-copy {
+.footer-note, .footer-copy {
   font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: .06em;
@@ -831,9 +831,39 @@ p { text-wrap: pretty; }
 
 .timeline-org  { font-size: var(--step-1); color: var(--text-1); }
 .timeline-role { margin-top: 4px; color: var(--accent-ink); font-weight: 600; font-size: var(--step--1); }
-.timeline-date { margin-top: 6px; color: var(--text-3); }
+.timeline-date { margin-top: 6px; color: var(--text-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
 .timeline-body h4 { color: var(--text-1); margin-bottom: var(--sp-1); }
 .timeline-body p  { color: var(--text-2); font-size: var(--step--1); }
+
+.badge-now {
+  padding: 2px 8px;
+  font-size: var(--step--2);
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: var(--radius);
+  letter-spacing: .04em;
+}
+
+.timeline-points { display: flex; flex-direction: column; gap: 8px; }
+
+.timeline-points li {
+  position: relative;
+  padding-left: 22px;
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.timeline-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+}
 
 @media (max-width: 780px) {
   .timeline-item { grid-template-columns: 1fr; gap: var(--sp-2); }
@@ -866,6 +896,79 @@ p { text-wrap: pretty; }
   border: var(--border-w) solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--px-offset) var(--px-offset) 0 var(--shadow-px);
+}
+
+/* Agent/backend work has no UI worth screenshotting, so the visual column is a
+   terminal-styled panel leading with measured results. */
+.project-window {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface-sunk);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--border-strong);
+  border-bottom: var(--border-w) solid var(--border-strong);
+}
+
+.window-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--text-3);
+}
+.window-dot:nth-child(1) { background: var(--redstone); }
+.window-dot:nth-child(2) { background: var(--torch-400); }
+.window-dot:nth-child(3) { background: var(--grass); }
+
+.window-name {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: #b8ad9d;
+  letter-spacing: .04em;
+}
+
+.project-metrics {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-3);
+  flex: 1;
+  padding: var(--sp-4) var(--sp-3);
+}
+
+.project-metrics li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--sp-2);
+  border-left: 4px solid var(--accent);
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-2);
 }
 
 .project-shots { display: flex; flex-direction: column; gap: var(--sp-2); min-height: 0; }
@@ -1008,41 +1111,7 @@ p { text-wrap: pretty; }
   box-shadow: var(--px-offset) var(--px-offset) 0 var(--shadow-px);
 }
 
-.proficiency-head { margin-bottom: var(--sp-1); }
-.proficiency-card h3 { font-size: var(--step-1); color: var(--text-1); }
-.proficiency-exp { margin-top: 4px; color: var(--text-3); }
-
-.skill-bar { margin-top: 10px; }
-
-.skill-bar-label {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--sp-1);
-  color: var(--text-2);
-  margin-bottom: 6px;
-}
-
-.skill-bar-label .percent { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-
-.bar {
-  height: 12px;
-  padding: 2px;
-  background: var(--surface-sunk);
-  border: var(--border-w) solid var(--border-strong);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  width: 0;
-  height: 100%;
-  background: var(--accent);
-  /* Blocky stripe texture instead of a flat fill */
-  background-image: repeating-linear-gradient(
-    90deg, rgba(255,255,255,.22) 0 4px, transparent 4px 8px
-  );
-  border-radius: 1px;
-}
+.proficiency-card h3 { font-size: var(--step-1); color: var(--text-1); margin-bottom: var(--sp-1); }
 
 .pickaxe-group { position: relative; display: grid; place-items: center; }
 
@@ -1081,6 +1150,65 @@ p { text-wrap: pretty; }
 @media (max-width: 1100px) {
   .proficiency-stage { grid-template-columns: 1fr; }
   .pickaxe-group { display: none; }
+}
+
+
+/* ── 12b. EDUCATION & ACHIEVEMENTS ──────────────────────────────────────── */
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.cred-card {
+  padding: var(--sp-4);
+  background: var(--surface-1);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--px-offset) var(--px-offset) 0 var(--shadow-px);
+}
+
+.cred-heading {
+  font-size: var(--step-1);
+  color: var(--text-1);
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-2);
+  border-bottom: var(--border-w) dashed var(--border);
+}
+
+.cred-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.cred-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.cred-name { font-weight: 600; color: var(--text-1); }
+.cred-name a { border-bottom: 2px solid transparent; transition: border-color var(--dur-fast) var(--ease-soft); }
+.cred-name a:hover { border-bottom-color: var(--accent); }
+
+.cred-score {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cred-meta {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: .04em;
+  color: var(--text-2);
+}
+
+@media (max-width: 820px) {
+  .credentials-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 

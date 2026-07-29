@@ -25,8 +25,9 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.classList.remove('has-js');
     gsap.set('[data-reveal], [data-split]', { opacity: 1, clearProps: 'all' });
-    q('.bar-fill').forEach((el) => { el.style.width = el.dataset.fill + '%'; });
-    q('[data-count]').forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+    q('[data-count]').forEach((el) => {
+      el.textContent = Number(el.dataset.count).toLocaleString('en-IN') + (el.dataset.suffix || '');
+    });
     const rail = document.querySelector('#timelineFill');
     if (rail) gsap.set(rail, { scaleY: 1 });
     return;
@@ -130,7 +131,9 @@
           n: target,
           duration: 1.8,
           ease: 'power2.out',
-          onUpdate: () => { el.textContent = Math.round(value.n) + suffix; },
+          onUpdate: () => {
+            el.textContent = Math.round(value.n).toLocaleString('en-IN') + suffix;
+          },
         });
       },
     });
@@ -191,16 +194,17 @@
   });
 
 
-  /* ── PROFICIENCY BARS ───────────────────────────────────────────────── */
+  /* ── TECH-STACK CHIPS ───────────────────────────────────────────────── */
 
-  q('.bar-fill').forEach((el) => {
-    gsap.fromTo(el,
-      { width: '0%' },
+  /* Replaced the old self-assessed percentage bars — these are the real
+     skill categories, so they get a staggered pop instead of a fake fill. */
+  q('.proficiency-card').forEach((card) => {
+    gsap.fromTo(card.querySelectorAll('.chip'),
+      { opacity: 0, y: 12, scale: .92 },
       {
-        width: el.dataset.fill + '%',
-        duration: 1.3,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+        opacity: 1, y: 0, scale: 1,
+        duration: .4, ease: 'back.out(2)', stagger: .04,
+        scrollTrigger: { trigger: card, start: 'top 88%', once: true },
       }
     );
   });

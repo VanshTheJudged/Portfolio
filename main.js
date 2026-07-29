@@ -195,20 +195,44 @@
     return `<li class="chip" style="--tag:${color}">${esc(tag)}</li>`;
   }
 
+  /* Backend and agent work has no meaningful UI to screenshot, so the visual
+     column leads with measured results instead. Falls back to screenshots
+     automatically if a project supplies `images`. */
+  function projectVisual(proj) {
+    if (proj.images && proj.images.length) {
+      return `<div class="project-shots">
+        ${proj.images.map((img, n) => `
+          <picture>
+            <source type="image/webp" srcset="${esc(img.src.replace(/\.(png|jpg|jpeg)$/i, '.webp'))}" />
+            <img src="${esc(img.src)}" alt="${esc(proj.title)} screenshot ${n + 1}"
+                 width="${img.w}" height="${img.h}" loading="lazy" decoding="async" />
+          </picture>`).join('')}
+      </div>`;
+    }
+
+    const slug = proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `<div class="project-window" aria-hidden="true">
+      <div class="window-bar">
+        <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+        <span class="window-name">${esc(slug)}</span>
+      </div>
+      <ul class="project-metrics">
+        ${(proj.metrics || []).map((m) => `
+          <li>
+            <span class="metric-value">${esc(m.value)}</span>
+            <span class="metric-label">${esc(m.label)}</span>
+          </li>`).join('')}
+      </ul>
+    </div>`;
+  }
+
   function renderProjects() {
     if (!track || typeof projects === 'undefined') return;
 
     track.innerHTML = projects.map((proj, i) => `
       <article class="project-card" id="project-${i}" role="group"
                aria-roledescription="slide" aria-label="${esc(proj.title)}, ${i + 1} of ${projects.length}">
-        <div class="project-shots">
-          ${proj.images.map((img, n) => `
-            <picture>
-              <source type="image/webp" srcset="${esc(img.src.replace(/\.(png|jpg|jpeg)$/i, '.webp'))}" />
-              <img src="${esc(img.src)}" alt="${esc(proj.title)} screenshot ${n + 1}"
-                   width="${img.w}" height="${img.h}" loading="lazy" decoding="async" />
-            </picture>`).join('')}
-        </div>
+        ${projectVisual(proj)}
         <div class="project-body">
           <p class="project-index">${String(i + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')} · ${esc(proj.tagline)}</p>
           <h3 class="project-title">${esc(proj.title)}</h3>

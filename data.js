@@ -1,82 +1,78 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   PROJECT DATA
-   Single source of truth. Previously this array lived inside script.js and was
-   then copied into a second `mobileProjects` array for the duplicate mobile
-   section — both the copy and the duplicate section are gone.
+   PROJECT DATA — single source of truth, sourced from Vansh's resume.
+
+   Cards render a metrics panel when `metrics` is present and screenshots when
+   `images` is present, so real screenshots can be dropped in later without
+   touching the renderer.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const TAG_COLORS = {
-  Fullstack:   'var(--torch-500)',
-  'Node.js':   'var(--grass)',
-  'Express.js': 'var(--grass)',
-  Express:     'var(--grass)',
-  MongoDB:     'var(--grass)',
-  Mongoose:    'var(--grass)',
-  MySQL:       'var(--lapis)',
-  JWT:         'var(--redstone)',
-  Postman:     'var(--redstone)',
-  Security:    'var(--redstone)',
-  React:       'var(--diamond)',
+  /* AI / agents */
+  'LangChain':  'var(--torch-500)',
+  'LangMem':    'var(--torch-500)',
+  'RAG':        'var(--torch-500)',
+  'MCP':        'var(--torch-500)',
+  'AutoGen':    'var(--torch-500)',
+  'Groq LLM':   'var(--torch-500)',
+  'GPT-4o':     'var(--torch-500)',
+
+  /* Languages & backend */
+  'Python':     'var(--grass)',
+  'FastAPI':    'var(--grass)',
+  'Flask':      'var(--grass)',
+  'Streamlit':  'var(--grass)',
+  'REST API':   'var(--grass)',
+
+  /* Data */
+  'ChromaDB':   'var(--lapis)',
+  'SQLite':     'var(--lapis)',
+  'Notion API': 'var(--lapis)',
+
+  /* Infra */
+  'Docker':     'var(--diamond)',
+  'AWS EC2':    'var(--diamond)',
+  'ngrok':      'var(--diamond)',
 };
 
 const projects = [
   {
-    title: 'DeadDrop',
-    tagline: 'Anonymous, self-destructing messages',
-    images: [
-      { src: 'DeadDrop1.png', w: 1333, h: 835 },
-      { src: 'DeadDrop2.png', w: 956,  h: 547 },
-    ],
-    tags: ['Fullstack', 'Express.js', 'Node.js', 'MongoDB', 'Security'],
+    title: 'Insurance Claims Copilot',
+    tagline: 'LLM agents for end-to-end claims processing',
+    tags: ['Python', 'FastAPI', 'LangChain', 'RAG', 'ChromaDB', 'Groq LLM', 'Docker', 'AWS EC2'],
     description:
-      'A minimal anonymous messaging service. Messages are encrypted, never stored permanently, and vanish the moment they are read.',
+      'An LLM-powered copilot that unifies policy retrieval, customer context and claim drafting into one system. LangChain agents plus RAG and LangMem replace the manual back-and-forth of reading policies and assembling a claim by hand.',
+    metrics: [
+      { value: '89.6%', label: 'faster claim processing' },
+      { value: '26.5ms', label: 'semantic clause retrieval' },
+      { value: '88%',    label: 'draft quality score' },
+    ],
     keyFeatures: [
-      '256-bit AES encryption with QR-code key sharing across web and mobile.',
-      '100% message deletion on retrieval — genuinely one-time delivery.',
-      'No login or signup at all, cutting stored user metadata by over 95%.',
+      'Semantic search engine over insurance policies using Google Embeddings and ChromaDB, surfacing the relevant clauses instead of manual document lookup.',
+      'Human-in-the-loop approval workflow so no draft reaches a customer unreviewed.',
+      'Productionised with Docker, FastAPI, Streamlit and SQLite, deployed to AWS EC2 for reproducible cloud runs.',
     ],
     links: [
-      { label: 'GitHub ↗', href: 'https://github.com/VanshTheJudged?tab=repositories' },
+      { label: 'GitHub ↗', href: 'https://github.com/VanshTheJudged/Insurance-claim-rag' },
     ],
   },
   {
-    title: 'Real Estate API',
-    tagline: 'RESTful backend for property listings',
-    images: [
-      { src: 'Realmg1.jpg', w: 720, h: 405 },
-      { src: 'Realmg2.jpg', w: 720, h: 405 },
-    ],
-    tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Postman'],
+    title: 'Notion MCP Agent',
+    tagline: 'Multi-agent automation over the Notion API',
+    tags: ['Python', 'AutoGen', 'MCP', 'GPT-4o', 'Notion API', 'Flask', 'ngrok'],
     description:
-      'A scalable REST backend for real estate listings, built on Node, Express and MongoDB. Agents and users get full CRUD over properties, with filtering, search and pagination designed to hold up as the dataset grows.',
+      'A RoundRobinGroupChat agent built in Microsoft AutoGen that reads a task, picks its own tools, and carries out multi-step Notion operations — search, create, summarise — inside a bounded reasoning loop.',
+    metrics: [
+      { value: '≤2',   label: 'LLM turns per operation' },
+      { value: '≤12s', label: 'end-to-end page creation' },
+      { value: '5',    label: 'turn bounded loop' },
+    ],
     keyFeatures: [
-      'Full CRUD for listings with thorough validation and error handling.',
-      'Advanced filtering and search by location and price range.',
-      'JWT authentication with role-based access control.',
-      'Pagination and sorting throughout for efficient data access.',
+      'Bridges the agent to Notion and Time MCP servers via StdioServerParams and mcp_server_tools.',
+      'Routes tool calls asynchronously over a stdio HTTP proxy using asyncio.',
+      'Exposed as a Flask REST API (/run, /health) tunnelled through ngrok, with optional AWS EC2 deployment.',
     ],
     links: [
-      { label: 'GitHub ↗', href: 'https://github.com/VanshTheJudged?tab=repositories' },
-    ],
-  },
-  {
-    title: 'Hospital Management System',
-    tagline: 'Built for Smart India Hackathon',
-    images: [
-      { src: 'Hospital1.png', w: 1894, h: 947 },
-      { src: 'Hospital2.png', w: 1893, h: 950 },
-    ],
-    tags: ['Fullstack', 'MySQL', 'Node.js'],
-    description:
-      'An all-in-one platform digitising hospital workflows: patient registration, OPD queues, bed allocation, doctor scheduling and medicine stock. Built during the Smart India Hackathon and placed 7th in the DTU inter-college round.',
-    keyFeatures: [
-      'Patient registration and appointment scheduling.',
-      'Live bed-availability dashboard.',
-      'Admin module for hospital staff.',
-      'Medicine stock tracking with low-inventory alerts.',
-    ],
-    links: [
-      { label: 'GitHub ↗', href: 'https://github.com/VanshTheJudged?tab=repositories' },
+      { label: 'GitHub ↗', href: 'https://github.com/VanshTheJudged/Notion-MCP' },
     ],
   },
 ];
