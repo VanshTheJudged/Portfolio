@@ -1273,10 +1273,12 @@ p { text-wrap: pretty; }
   overflow: hidden;
 }
 
+/* This artwork is 2534x1024 (2.47:1) with "VANSH" painted on the left wall.
+   Forcing it into 16/9 with object-fit: cover cropped 28% of the width off
+   the sides and cut through the name — so it keeps its natural ratio. */
 .contact-card img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
   border-bottom: var(--border-w) solid var(--border-strong);
 }
 
