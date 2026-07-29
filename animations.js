@@ -42,7 +42,7 @@
     /* `.eyebrow` carries [data-reveal], so CSS already pins it to opacity 0 —
        it needs fromTo with an explicit end state, or `.from` would tween 0→0. */
     .fromTo('.eyebrow', { y: 20, opacity: 0 }, { y: 0, opacity: 1 })
-    .from('.hero-arch', { scaleY: 0, transformOrigin: '50% 100%', duration: 1, ease: 'power4.out' }, '-=.5')
+    .from('.hero-scene', { scaleY: 0, transformOrigin: '50% 100%', duration: 1, ease: 'power4.out' }, '-=.5')
     .from('.hero-character', { y: 60, opacity: 0, duration: 1 }, '-=.7')
     .from('.hero-title', { y: -24, opacity: 0 }, '-=.75')
     .from('.hero-aside--left > *',  { x: -32, opacity: 0, stagger: .1 }, '-=.7')

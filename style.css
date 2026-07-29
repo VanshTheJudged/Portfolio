@@ -651,14 +651,38 @@ p { text-wrap: pretty; }
 .hero-3d.is-ready .hero-3d-hint { opacity: 1; }
 .hero-3d.is-grabbed .hero-3d-hint { opacity: 0; transition-delay: 0s; }
 
-.hero-arch {
+/* Was a flat orange semi-oval reading as "just a sun". Now it's a pixel
+   sunset landscape — same silhouette (arched top, flat bottom) so Steve
+   still sits on the ground plane, but with sky, sun, mountains, tree and
+   dirt drawn inside. Clipped to the arch shape via overflow: hidden. */
+.hero-scene {
   align-self: end;
   width: min(100%, 440px);
   height: 52%;
-  background: var(--accent);
   border: var(--border-w) solid var(--border-strong);
   border-bottom: 0;
   border-radius: 220px 220px 0 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Clouds gently drift left-right; sun breathes to imply low-hanging warmth. */
+.hero-scene-clouds { animation: cloud-drift 42s ease-in-out infinite alternate; }
+.hero-scene-sun    { animation: sun-pulse    6s  ease-in-out infinite;           transform-origin: 156px 40px; transform-box: fill-box; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(-6px); }
+  to   { transform: translateX(6px); }
+}
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1);    opacity: .96; }
+  50%      { transform: scale(1.04); opacity: 1; }
 }
 
 .hero-character {

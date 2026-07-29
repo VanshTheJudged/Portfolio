@@ -135,7 +135,101 @@
           </div>
 
           <div class="hero-figure">
-            <div class="hero-arch" aria-hidden="true"></div>
+            <!-- Pixel sunset landscape: replaces the flat orange arch that
+                 was reading as "just a sun". Sky gradient in the accent
+                 colours, distant mountain silhouette, pixel sun, clouds that
+                 drift, dirt line for Steve to stand on. -->
+            <div class="hero-scene" aria-hidden="true">
+              <svg class="hero-scene-svg" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax slice">
+                <defs>
+                  <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0"    stop-color="#FFC488"/>
+                    <stop offset="0.42" stop-color="#FF8A2A"/>
+                    <stop offset="0.78" stop-color="#DE4E00"/>
+                    <stop offset="1"    stop-color="#7B2C00"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Sky -->
+                <rect width="200" height="120" fill="url(#heroSky)"/>
+
+                <!-- Clouds (drift horizontally) -->
+                <g class="hero-scene-clouds" fill="#FDDDAA" shape-rendering="crispEdges" opacity=".85">
+                  <rect x="10"  y="26" width="28" height="6"/>
+                  <rect x="14"  y="22" width="20" height="4"/>
+                  <rect x="18"  y="32" width="12" height="2"/>
+                  <rect x="72"  y="18" width="22" height="4"/>
+                  <rect x="76"  y="22" width="16" height="3"/>
+                  <rect x="112" y="40" width="24" height="4"/>
+                  <rect x="116" y="44" width="16" height="2"/>
+                </g>
+
+                <!-- Pixel sun -->
+                <g class="hero-scene-sun" fill="#FFEEB0" shape-rendering="crispEdges">
+                  <rect x="146" y="30" width="20" height="20"/>
+                  <rect x="150" y="26" width="12" height="4"/>
+                  <rect x="150" y="50" width="12" height="4"/>
+                  <rect x="142" y="34" width="4"  height="12"/>
+                  <rect x="166" y="34" width="4"  height="12"/>
+                  <rect x="150" y="32" width="12" height="16" fill="#FFF6D8"/>
+                </g>
+
+                <!-- Distant pixel mountain silhouette -->
+                <g fill="#4E2812" shape-rendering="crispEdges">
+                  <rect x="0"   y="72" width="12" height="24"/>
+                  <rect x="12"  y="66" width="8"  height="30"/>
+                  <rect x="20"  y="72" width="14" height="24"/>
+                  <rect x="34"  y="60" width="10" height="36"/>
+                  <rect x="44"  y="66" width="14" height="30"/>
+                  <rect x="58"  y="70" width="8"  height="26"/>
+                  <rect x="66"  y="62" width="12" height="34"/>
+                  <rect x="78"  y="70" width="10" height="26"/>
+                  <rect x="88"  y="66" width="14" height="30"/>
+                  <rect x="102" y="58" width="10" height="38"/>
+                  <rect x="112" y="68" width="12" height="28"/>
+                  <rect x="124" y="72" width="10" height="24"/>
+                  <rect x="134" y="66" width="14" height="30"/>
+                  <rect x="148" y="70" width="10" height="26"/>
+                  <rect x="158" y="64" width="12" height="32"/>
+                  <rect x="170" y="68" width="14" height="28"/>
+                  <rect x="184" y="72" width="16" height="24"/>
+                </g>
+
+                <!-- Pixel tree tucked among the hills -->
+                <g shape-rendering="crispEdges">
+                  <rect x="34" y="84" width="3"  height="10" fill="#3A2510"/>
+                  <rect x="28" y="74" width="15" height="12" fill="#2F5A22"/>
+                  <rect x="26" y="78" width="19" height="4"  fill="#2F5A22"/>
+                </g>
+
+                <!-- Grass line -->
+                <rect x="0" y="94"  width="200" height="4"  fill="#5FB53A"/>
+                <rect x="0" y="98"  width="200" height="4"  fill="#4E8F2C"/>
+
+                <!-- Dirt underground with speckle texture -->
+                <rect x="0" y="102" width="200" height="18" fill="#7B4E24"/>
+                <g fill="#5C3A1B" shape-rendering="crispEdges">
+                  <rect x="6"   y="106" width="2" height="2"/>
+                  <rect x="24"  y="110" width="2" height="2"/>
+                  <rect x="42"  y="104" width="3" height="2"/>
+                  <rect x="60"  y="112" width="2" height="3"/>
+                  <rect x="80"  y="106" width="3" height="2"/>
+                  <rect x="102" y="110" width="2" height="2"/>
+                  <rect x="122" y="106" width="2" height="3"/>
+                  <rect x="140" y="112" width="3" height="2"/>
+                  <rect x="160" y="106" width="2" height="2"/>
+                  <rect x="180" y="110" width="3" height="2"/>
+                </g>
+                <!-- Sparse grass tufts on the horizon line -->
+                <g fill="#5FB53A" shape-rendering="crispEdges">
+                  <rect x="10"  y="92" width="1" height="2"/>
+                  <rect x="52"  y="92" width="1" height="2"/>
+                  <rect x="88"  y="92" width="2" height="2"/>
+                  <rect x="130" y="92" width="1" height="2"/>
+                  <rect x="168" y="92" width="2" height="2"/>
+                </g>
+              </svg>
+            </div>
             <!-- Static image is the fallback: if Three.js fails, it stays visible.
                  steve.js adds `is-ready` to #steveMount once WebGL has painted. -->
             <picture class="hero-fallback">
