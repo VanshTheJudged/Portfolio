@@ -154,7 +154,7 @@ img, svg, video {
 picture { display: contents; }
 
 /* Sprite artwork stays crisp instead of going blurry when scaled */
-.hero-character, .hero-pet, .pickaxe, .theme-toggle img, .skill-media img {
+.hero-character, .hero-pet, .pickaxe, .theme-toggle img {
   image-rendering: pixelated;
 }
 
@@ -741,22 +741,34 @@ p { text-wrap: pretty; }
 
 .skill-card:hover { box-shadow: 9px 9px 0 var(--shadow-px); }
 
+/* Was three raster illustrations with their labels baked into the pixels —
+   "Frontend Development" ended up on the AI card. Inline SVG instead:
+   theme-aware, crisp at any size, and it can't contradict the heading. */
 .skill-media {
   aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  background: var(--surface-sunk);
+  background: var(--accent);
+  background-image:
+    linear-gradient(rgba(20, 16, 12, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 16, 12, .07) 1px, transparent 1px);
+  background-size: 12px 12px;
   border-bottom: var(--border-w) solid var(--border-strong);
 }
 
-.skill-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+.skill-icon {
+  width: 42%;
+  height: auto;
+  fill: var(--on-accent);
+  shape-rendering: crispEdges;
   transition: transform .5s var(--ease-out);
 }
 
-.skill-card:hover .skill-media img { transform: scale(1.06); }
+/* Highlight cells read as screens, LEDs and cached rows */
+.skill-icon-eye { fill: var(--torch-300); }
+
+.skill-card:hover .skill-icon { transform: scale(1.08) rotate(-2deg); }
 
 .skill-body {
   display: flex;
@@ -1115,36 +1127,33 @@ p { text-wrap: pretty; }
 
 .pickaxe-group { position: relative; display: grid; place-items: center; }
 
+/* The source art was 62% transparent padding on a 1920x1080 canvas, so the old
+   `transform-origin: 70% 30%` pivoted around empty space. Images are now
+   cropped to the artwork, and the pivot sits on the handle grip so the head
+   actually arcs like a swing. The two files are already a mirrored pair —
+   flipping one with scaleX made them identical. */
 .pickaxe {
   width: clamp(110px, 13vw, 190px);
   height: auto;
-  transform-origin: 70% 30%;
 }
 
-.pickaxe-group--left  .pickaxe { transform: rotate(-28deg); }
-.pickaxe-group--right .pickaxe { transform: rotate(28deg) scaleX(-1); }
+.pickaxe-group--left  .pickaxe { transform-origin: 12% 88%; transform: rotate(-16deg); }
+.pickaxe-group--right .pickaxe { transform-origin: 88% 88%; transform: rotate(16deg); }
 
-.particles { position: absolute; inset: 50% auto auto 50%; }
+/* Sparks sit at the pickaxe head, not the centre of the group */
+.particles { position: absolute; width: 0; height: 0; }
+.pickaxe-group--left  .particles { top: 26%; left: 68%; }
+.pickaxe-group--right .particles { top: 26%; left: 32%; }
 
 .particle {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
   background: var(--torch-300);
   border: 2px solid var(--torch-700);
   border-radius: 2px;
   opacity: 0;
-  animation: spark 1.4s var(--ease-out) infinite;
-}
-
-.particle:nth-child(1) { animation-delay: 0s;    --dx: 34px;  --dy: -38px; }
-.particle:nth-child(2) { animation-delay: .35s;  --dx: -30px; --dy: -30px; }
-.particle:nth-child(3) { animation-delay: .7s;   --dx: 40px;  --dy: 16px; }
-.particle:nth-child(4) { animation-delay: 1.05s; --dx: -22px; --dy: 34px; }
-
-@keyframes spark {
-  0%   { transform: translate(0, 0) scale(1);   opacity: 1; }
-  100% { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; }
 }
 
 @media (max-width: 1100px) {
@@ -1424,6 +1433,8 @@ p { text-wrap: pretty; }
   [data-split] { opacity: 1 !important; }
 
   .timeline-rail-fill { transform: scaleY(1); }
-  .particle, .eyebrow-dot, .scroll-cue-block { animation: none; opacity: 1; }
+  .eyebrow-dot, .scroll-cue-block { animation: none; opacity: 1; }
+  /* Sparks are GSAP-driven and only meaningful mid-swing — keep them hidden. */
+  .particle { animation: none; opacity: 0; }
   ::view-transition-new(root) { animation: none; }
 }

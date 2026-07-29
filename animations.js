@@ -212,29 +212,59 @@
 
   /* ── PICKAXES DRIVEN BY SCROLL VELOCITY ─────────────────────────────── */
 
-  const leftPick  = document.querySelector('.pickaxe-group--left .pickaxe');
-  const rightPick = document.querySelector('.pickaxe-group--right .pickaxe');
+  /* A real swing loop pivoting on the handle grip, with sparks fired on impact.
+     The previous version fought the scroll for control of `rotate` every frame
+     and flipped the right pickaxe with scaleX — but the two source images are
+     already a mirrored pair, so that flip made them identical. */
+  const picks = [
+    {
+      el: document.querySelector('.pickaxe-group--left .pickaxe'),
+      sparks: q('.pickaxe-group--left .particle'),
+      dir: 1, origin: '12% 88%',
+    },
+    {
+      el: document.querySelector('.pickaxe-group--right .pickaxe'),
+      sparks: q('.pickaxe-group--right .particle'),
+      dir: -1, origin: '88% 88%',
+    },
+  ].filter((p) => p.el);
 
-  if (leftPick && rightPick) {
-    gsap.set(rightPick, { scaleX: -1 });
+  if (picks.length) {
+    const swings = picks.map(({ el, sparks, dir, origin }) => {
+      gsap.set(el, { transformOrigin: origin, rotate: -16 * dir });
+
+      const burst = () => sparks.forEach((s, i) => {
+        gsap.fromTo(s,
+          { opacity: 1, x: 0, y: 0, scale: 1 },
+          {
+            opacity: 0, scale: .3,
+            x: gsap.utils.random(-34, 34),
+            y: gsap.utils.random(-44, -6),
+            duration: .7, ease: 'power2.out', delay: i * .05,
+          }
+        );
+      });
+
+      return gsap.timeline({ repeat: -1, repeatDelay: .45, paused: true })
+        .to(el, { rotate: 12 * dir, duration: .16, ease: 'power3.in' })   // strike
+        .add(burst)                                                        // impact
+        .to(el, { rotate: -16 * dir, duration: .8, ease: 'power2.out' });  // wind back
+    });
+
+    const setRunning = (on) => swings.forEach((t) => (on ? t.play() : t.pause()));
 
     ScrollTrigger.create({
       trigger: '.proficiency',
       start: 'top bottom',
       end: 'bottom top',
+      onToggle:  (self) => setRunning(self.isActive),
+      onRefresh: (self) => setRunning(self.isActive),
+      // Scroll speed drives how hard he's mining, without touching `rotate`.
       onUpdate: (self) => {
-        const v = gsap.utils.clamp(-1, 1, self.getVelocity() / 1800);
-        gsap.to(leftPick,  { rotate: -28 + v * 26, duration: .45, ease: 'power2.out', overwrite: true });
-        gsap.to(rightPick, { rotate:  28 - v * 26, scaleX: -1, duration: .45, ease: 'power2.out', overwrite: true });
+        const speed = gsap.utils.clamp(1, 3.2, 1 + Math.abs(self.getVelocity()) / 900);
+        swings.forEach((t) => gsap.to(t, { timeScale: speed, duration: .5, overwrite: true }));
       },
-      onLeave:     () => resetPicks(),
-      onLeaveBack: () => resetPicks(),
     });
-
-    function resetPicks() {
-      gsap.to(leftPick,  { rotate: -28, duration: .6, ease: 'power2.out' });
-      gsap.to(rightPick, { rotate:  28, scaleX: -1, duration: .6, ease: 'power2.out' });
-    }
   }
 
 
