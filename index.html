@@ -136,10 +136,15 @@
 
           <div class="hero-figure">
             <div class="hero-arch" aria-hidden="true"></div>
-            <picture>
+            <!-- Static image is the fallback: if Three.js fails, it stays visible.
+                 steve.js adds `is-ready` to #steveMount once WebGL has painted. -->
+            <picture class="hero-fallback">
               <source type="image/webp" srcset="avatar.webp" />
               <img class="hero-character" src="avatar.png" alt="Pixel-art avatar of Vansh" width="1024" height="1024" fetchpriority="high" decoding="async" />
             </picture>
+            <div class="hero-3d" id="steveMount" aria-hidden="false">
+              <span class="hero-3d-hint" aria-hidden="true">Drag to spin</span>
+            </div>
             <h1 class="hero-title">I'm Vansh,<br /><span class="hero-title-accent">AI Engineer</span></h1>
           </div>
 
@@ -360,10 +365,60 @@
 
         <div class="proficiency-stage">
           <div class="pickaxe-group pickaxe-group--left" aria-hidden="true">
-            <picture>
-              <source type="image/webp" srcset="leftPick.webp" />
-              <img class="pickaxe" src="leftPick.png" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-            </picture>
+            <!-- Pixel-art SVG pickaxe. Replaces the soft 3D-render PNG, which
+                 always looked blurry at display size no matter the filtering.
+                 SVG scales crisply forever, ships as a handful of KB, and
+                 matches the site's blocky aesthetic exactly. -->
+            <svg class="pickaxe" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Golden pickaxe">
+              <!-- Dark outline pixels -->
+              <g fill="#3E2611">
+                <rect x="10" y="1" width="3" height="1"/>
+                <rect x="9" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/>
+                <rect x="8" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/>
+                <rect x="7" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/>
+                <rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/>
+                <rect x="4" y="6" width="1" height="1"/><rect x="9" y="6" width="2" height="1"/>
+                <rect x="4" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/>
+                <rect x="3" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/>
+                <rect x="2" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/>
+                <rect x="1" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/>
+                <rect x="0" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/>
+                <rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/>
+                <rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+                <rect x="1" y="14" width="1" height="1"/>
+              </g>
+              <!-- Gold bright -->
+              <g fill="#FBD03A">
+                <rect x="10" y="2" width="3" height="1"/>
+                <rect x="9" y="3" width="4" height="1"/>
+                <rect x="8" y="4" width="4" height="1"/>
+                <rect x="7" y="5" width="4" height="1"/>
+                <rect x="5" y="6" width="4" height="1"/>
+              </g>
+              <!-- Gold shadow (lower half of the head) -->
+              <g fill="#C79B22">
+                <rect x="12" y="4" width="1" height="1"/>
+                <rect x="11" y="5" width="1" height="1"/>
+                <rect x="9" y="5" width="1" height="1"/>
+                <rect x="5" y="7" width="3" height="1"/>
+                <rect x="4" y="8" width="3" height="1"/>
+              </g>
+              <!-- Wood handle -->
+              <g fill="#8B5F32">
+                <rect x="4" y="9" width="2" height="1"/>
+                <rect x="3" y="10" width="2" height="1"/>
+                <rect x="2" y="11" width="2" height="1"/>
+                <rect x="1" y="12" width="2" height="1"/>
+                <rect x="1" y="13" width="1" height="1"/>
+              </g>
+              <!-- Wood highlight -->
+              <g fill="#A6763A">
+                <rect x="5" y="9" width="1" height="1"/>
+                <rect x="4" y="10" width="1" height="1"/>
+                <rect x="3" y="11" width="1" height="1"/>
+                <rect x="2" y="12" width="1" height="1"/>
+              </g>
+            </svg>
             <div class="particles">
               <span class="particle"></span><span class="particle"></span>
               <span class="particle"></span><span class="particle"></span>
@@ -424,10 +479,55 @@
           </div>
 
           <div class="pickaxe-group pickaxe-group--right" aria-hidden="true">
-            <picture>
-              <source type="image/webp" srcset="rightPick.webp" />
-              <img class="pickaxe" src="rightPick.png" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-            </picture>
+            <!-- Mirrored via inner <g> so the .pickaxe element itself stays
+                 free for the rotation transforms GSAP drives during swing. -->
+            <svg class="pickaxe" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Golden pickaxe">
+              <g transform="translate(16 0) scale(-1 1)">
+                <g fill="#3E2611">
+                  <rect x="10" y="1" width="3" height="1"/>
+                  <rect x="9" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/>
+                  <rect x="8" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/>
+                  <rect x="7" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/>
+                  <rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/>
+                  <rect x="4" y="6" width="1" height="1"/><rect x="9" y="6" width="2" height="1"/>
+                  <rect x="4" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/>
+                  <rect x="3" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/>
+                  <rect x="2" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/>
+                  <rect x="1" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/>
+                  <rect x="0" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/>
+                  <rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/>
+                  <rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+                  <rect x="1" y="14" width="1" height="1"/>
+                </g>
+                <g fill="#FBD03A">
+                  <rect x="10" y="2" width="3" height="1"/>
+                  <rect x="9" y="3" width="4" height="1"/>
+                  <rect x="8" y="4" width="4" height="1"/>
+                  <rect x="7" y="5" width="4" height="1"/>
+                  <rect x="5" y="6" width="4" height="1"/>
+                </g>
+                <g fill="#C79B22">
+                  <rect x="12" y="4" width="1" height="1"/>
+                  <rect x="11" y="5" width="1" height="1"/>
+                  <rect x="9" y="5" width="1" height="1"/>
+                  <rect x="5" y="7" width="3" height="1"/>
+                  <rect x="4" y="8" width="3" height="1"/>
+                </g>
+                <g fill="#8B5F32">
+                  <rect x="4" y="9" width="2" height="1"/>
+                  <rect x="3" y="10" width="2" height="1"/>
+                  <rect x="2" y="11" width="2" height="1"/>
+                  <rect x="1" y="12" width="2" height="1"/>
+                  <rect x="1" y="13" width="1" height="1"/>
+                </g>
+                <g fill="#A6763A">
+                  <rect x="5" y="9" width="1" height="1"/>
+                  <rect x="4" y="10" width="1" height="1"/>
+                  <rect x="3" y="11" width="1" height="1"/>
+                  <rect x="2" y="12" width="1" height="1"/>
+                </g>
+              </g>
+            </svg>
             <div class="particles">
               <span class="particle"></span><span class="particle"></span>
               <span class="particle"></span><span class="particle"></span>
@@ -587,8 +687,11 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
   <script src="data.js" defer></script>
   <script src="main.js" defer></script>
   <script src="animations.js" defer></script>
+  <script src="steve.js" defer></script>
 </body>
 </html>

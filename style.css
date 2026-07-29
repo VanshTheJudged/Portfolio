@@ -153,10 +153,10 @@ img, svg, video {
    item, so every layout rule keeps targeting the <img> itself. */
 picture { display: contents; }
 
-/* Sprite artwork stays crisp instead of going blurry when scaled */
-.hero-character, .hero-pet, .pickaxe, .theme-toggle img {
-  image-rendering: pixelated;
-}
+/* Previously forced `image-rendering: pixelated` on the Minecraft assets, but
+   none of them are actually pixel art — they're 3D renders with soft gradient
+   shading. Nearest-neighbor was chunking every diagonal edge and killing the
+   quality. Default (auto) is right for these; smooth filtering all the way. */
 
 input, textarea, button, select { font: inherit; color: inherit; }
 
@@ -595,6 +595,61 @@ p { text-wrap: pretty; }
 /* `picture` is display:contents, so the img is the real grid item. */
 .hero-figure > *,
 .hero-figure > picture > img { grid-area: stack; }
+
+/* The 3D Steve mount lives in the same stack cell as the static fallback so
+   they overlap perfectly. `is-ready` is added by steve.js once WebGL has
+   painted; before then the static <picture> stays fully visible. */
+.hero-3d {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: min(100%, 460px);
+  aspect-ratio: 1 / 1;
+  z-index: 3;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity .5s var(--ease-out);
+  touch-action: none;   /* let OrbitControls own drag gestures on mobile */
+}
+
+.hero-3d:active { cursor: grabbing; }
+.hero-3d.is-ready { opacity: 1; }
+
+.hero-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Fade the static image out only once WebGL has painted its first frame, so
+   the load flicker is invisible. A `has-3d` class on `.hero-figure` is used
+   instead of `:has()` for broader browser support. */
+.hero-figure > .hero-fallback > img { transition: opacity .5s var(--ease-out); }
+.hero-figure.has-3d > .hero-fallback > img { opacity: 0; }
+
+.hero-3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--shadow-px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s var(--ease-out) .8s;
+  z-index: 4;
+}
+
+.hero-3d.is-ready .hero-3d-hint { opacity: 1; }
+.hero-3d.is-grabbed .hero-3d-hint { opacity: 0; transition-delay: 0s; }
 
 .hero-arch {
   align-self: end;
@@ -1135,6 +1190,9 @@ p { text-wrap: pretty; }
 .pickaxe {
   width: clamp(110px, 13vw, 190px);
   height: auto;
+  aspect-ratio: 1 / 1;   /* inline SVG needs this explicit to lay out */
+  display: block;
+  overflow: visible;      /* the SVG's `crispEdges` outline hugs viewBox */
 }
 
 .pickaxe-group--left  .pickaxe { transform-origin: 12% 88%; transform: rotate(-16deg); }
