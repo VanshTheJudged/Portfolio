@@ -2,348 +2,790 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vansh Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Vansh — AI Engineer</title>
+  <meta name="description" content="Vansh — AI full-stack engineer. I build LLM agents, RAG pipelines and MCP servers in Python. LeetCode Knight, top 5.24% globally." />
+  <meta name="author" content="Vansh" />
+  <meta name="theme-color" content="#ff6a00" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vansh — AI Engineer" />
+  <meta property="og:description" content="I build LLM agents, RAG pipelines and the backends that keep them honest." />
+  <meta property="og:image" content="avatar.png" />
+  <link rel="preload" as="image" href="avatar.webp" fetchpriority="high" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vansh — AI Engineer" />
+  <meta name="twitter:description" content="I build LLM agents, RAG pipelines and the backends that keep them honest." />
+
+  <!-- Pixel-block favicon, inlined so it costs no request -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2314100c'/%3E%3Cpath fill='%23ff6a00' d='M3 3h3v3H3zm7 0h3v3h-3zM4 6h3v3H4zm5 0h3v3H9zM6 9h4v4H6z'/%3E%3C/svg%3E" />
+
+  <!-- Set the theme before first paint so dark mode never flashes.
+       `has-js` gates the hidden pre-animation states, so the page stays
+       readable if scripts are blocked or fail to load. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('has-js');
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.setAttribute('data-theme', theme);
+      } catch (e) {
+        root.setAttribute('data-theme', 'light');
+      }
+      // Failsafe: if the animation layer never boots, reveal everything anyway.
+      setTimeout(function () {
+        if (!root.classList.contains('anim-ready')) root.classList.remove('has-js');
+      }, 2500);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vansh",
+    "jobTitle": "AI Full Stack Engineer",
+    "email": "vanshk970@gmail.com",
+    "url": "https://github.com/VanshTheJudged",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Delhi Technological University" },
+    "sameAs": [
+      "https://github.com/VanshTheJudged",
+      "https://www.linkedin.com/in/vansh-kumar-a8a196307",
+      "https://leetcode.com/u/Vtaper/",
+      "https://codolio.com/profile/VanshTheJudged"
+    ],
+    "knowsAbout": ["LLM Agents", "Retrieval-Augmented Generation", "Model Context Protocol", "LangChain", "Python", "FastAPI", "Docker", "Data Structures and Algorithms"]
+  }
+  </script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="header">
-    <nav class="nav">
-      <ul class="nav-left">
-        <li><a href="#home">Home</a></li>
-        <li><a href="https://github.com/VanshTheJudged">Github</a></li>
-        <li><a href="Resume.pdf" target="_blank" download>Resume</a></li>
-      </ul>
+  <!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-      <div class="logo">Vansh</div>
-      <ul class="nav-right">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="https://www.linkedin.com/in/vansh-kumar-a8a196307/" target="_blank">LinkedIn</a></li>
-        <li class="dropdown">
-          <a href="#">Achievements ▾</a>
-          <ul class="dropdown-content">
-            <li><a href="https://leetcode.com/u/Vtaper/" target="_blank">LeetCode</a></li>
-            <li><a href="https://www.geeksforgeeks.org/user/vanshjumm/" target="_blank">GeeksforGeeks</a></li>
-          </ul>
-        </li>
-      </ul>
-<!-- Mobile Header -->
-<div class="mobile-header">
-  <div class="mobile-logo">Vansh</div>
-  <button class="hamburger-btn" onclick="toggleMobileMenu()">☰</button>
-</div>
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#home">
+        <span class="brand-block" aria-hidden="true"></span>
+        Vansh
+      </a>
 
-<ul class="mobile-menu" id="mobileMenu">
-  <li><a href="#home">Home</a></li>
-  <li><a href="https://github.com/VanshTheJudged" target="_blank">Github</a></li>
-  <li><a href="Resume.pdf" target="_blank" download>Resume</a></li>
-  <li><a href="#projects">Projects</a></li>
-  <li><a href="https://www.linkedin.com/in/vansh-kumar-a8a196307/" target="_blank">LinkedIn</a></li>
-  <li><a href="https://leetcode.com/u/Vtaper/" target="_blank">LeetCode</a></li>
-  <li><a href="https://www.geeksforgeeks.org/user/vanshjumm/" target="_blank">GeeksforGeeks</a></li>
-</ul>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu">
+        <div class="nav-panel">
+        <ul class="nav-list nav-list--left">
+          <li><a class="nav-link" href="#home" data-nav="home">Home</a></li>
+          <li><a class="nav-link" href="#skills" data-nav="skills">Skills</a></li>
+          <li><a class="nav-link" href="Resume.pdf" target="_blank" rel="noopener" download>Résumé</a></li>
+        </ul>
+
+        <ul class="nav-list nav-list--right">
+          <li><a class="nav-link" href="#projects" data-nav="projects">Projects</a></li>
+          <li><a class="nav-link" href="#contact" data-nav="contact">Contact</a></li>
+          <li class="dropdown">
+            <button class="nav-link dropdown-trigger" id="achievementsBtn" aria-expanded="false" aria-controls="achievementsMenu">
+              Links <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="achievementsMenu">
+              <li><a href="https://github.com/VanshTheJudged" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/vansh-kumar-a8a196307" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://leetcode.com/u/Vtaper/" target="_blank" rel="noopener">LeetCode</a></li>
+              <li><a href="https://codolio.com/profile/VanshTheJudged" target="_blank" rel="noopener">Codolio</a></li>
+              <li><a href="mailto:vanshk970@gmail.com">Email</a></li>
+            </ul>
+          </li>
+        </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
- <section class="hero-v3" id="home" data-aos="fade-up" data-aos-duration="1000">
-  <div class="hello-outline">Hello!</div>
-  <div class="hero-main-row">
-    <!-- Left: Quote -->
-    <div class="hero-left">
-        <div class="dog-pic">
-            <img src="Dog.png" alt="Dog" />
-        </div>
-        <p class="quote">“I build clean, full-stack apps and solve real-world problems with code.”</p>
-        <p class="dsa-count">500+ DSA Questions Solved</p>
-    </div>
-    <!-- Center: Image + Text -->
-    <div class="image-box">
-        <!-- <div class="orbit-wrapper" onclick="triggerDarkTransition()">
-        <div class="orbit-circle">
-        <img id="orbitSun" class="sun-icon" src="sun.png" alt="Sun Icon" />
-        </div>
-        </div> -->
-    <div class="circle-bg"></div>
-    <h2 class="behind-text">I'm Vansh,<br>Software Developer</h2>
-    <img src="Adobe Express - file (1).png" alt="Vansh Minecraft" class="character-img" />
-    </div>
-    <!-- Right: Experience -->
-    <div class="hero-right">
-      <p class="experience-title">3+ Years Of Coding</p>
-    </div>
-  </div>
-</section>
-<!-- <section class="dog-section">
-  <div class="dog-container">
-    <img src="Dog.png" alt="Cute Minecraft Dog" />
-  </div>
-</section> -->
+  <main id="main">
 
-<!-- ✅ Desktop Skills Section -->
-<section class="skills-section desktop-skills" id="about">
-  <h2 class="skill-outline"><span class="highlight-orange">My</span> Skills</h2>
-  <p class="skills-subtext">Here’s what I’m great at and where I bring value.</p>
+    <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+    <section class="hero section" id="home">
+      <div class="shell">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow-dot" aria-hidden="true"></span> Hello there!
+        </p>
 
-  <div class="skills-cards">
-    <!-- Skill 1 -->
-    <div class="skill-card">
-      <div class="card-stack"><img src="Backend.png" alt="API Development"/></div>
-      <h3 class="skillcard-text">“APIs that just work”</h3>
-      <h3 class="skillcard-text">“Powerful logic behind the scenes”</h3>
-    </div>
-    <!-- Skill 2 -->
-    <div class="skill-card">
-      <div class="card-stack"><img src="DBMS.png" alt="DBMS"/></div>
-      <h3 class="skillcard-text">“Data that flows like water”</h3>
-    </div>
-    <!-- Skill 3 -->
-    <div class="skill-card">
-      <div class="card-stack"><img src="Frontend.png" alt="Frontend Development"/></div>
-      <h3 class="skillcard-text">“Pixel-perfect interfaces”</h3>
-    </div>
-  </div>
-</section>
+        <div class="hero-grid">
+          <div class="hero-aside hero-aside--left">
+            <picture>
+              <source type="image/webp" srcset="Dog.webp" />
+              <img class="hero-pet" src="Dog.png" alt="Pixel-art dog" width="1024" height="1024" loading="eager" decoding="async" />
+            </picture>
+            <p class="hero-quote">“I build LLM agents, RAG pipelines and the backends that keep them honest.”</p>
+          </div>
 
-<!-- ✅ Mobile Skills Section -->
-<section class="skills-section-mobile">
-  <h2 class="skill-outline"><span class="highlight-orange">My</span><span class="skills-text"> Skills</span></h2>
-  <p class="skills-subtext">Swipe to explore my skillset</p>
+          <div class="hero-figure">
+            <!-- Pixel sunset landscape: replaces the flat orange arch that
+                 was reading as "just a sun". Sky gradient in the accent
+                 colours, distant mountain silhouette, pixel sun, clouds that
+                 drift, dirt line for Steve to stand on. -->
+            <div class="hero-scene" aria-hidden="true">
+              <svg class="hero-scene-svg" viewBox="0 0 200 120" preserveAspectRatio="xMidYMax slice">
+                <defs>
+                  <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0"    stop-color="#FFC488"/>
+                    <stop offset="0.42" stop-color="#FF8A2A"/>
+                    <stop offset="0.78" stop-color="#DE4E00"/>
+                    <stop offset="1"    stop-color="#7B2C00"/>
+                  </linearGradient>
+                </defs>
 
-  <div class="skills-slider" data-aos="fade-up" data-aos-duration="800">
-    <div class="skill-slide">
-      <img src="Backend.png" alt="API Development">
-      <p>“APIs that just work”<br>“Powerful logic behind the scenes”</p>
-    </div>
-    <div class="skill-slide">
-      <img src="DBMS.png" alt="DBMS">
-      <p>“Data that flows like water”</p>
-    </div>
-    <div class="skill-slide">
-      <img src="Frontend.png" alt="Frontend Development">
-      <p>“Pixel-perfect interfaces”</p>
-    </div>
-  </div>
-  <!-- Just below your slider -->
-<div class="slider-dots">
-  <span></span>
-  <span></span>
-  <span></span>
-</div>
+                <!-- Sky -->
+                <rect width="200" height="120" fill="url(#heroSky)"/>
 
-</section>
+                <!-- Clouds (drift horizontally) -->
+                <g class="hero-scene-clouds" fill="#FDDDAA" shape-rendering="crispEdges" opacity=".85">
+                  <rect x="10"  y="26" width="28" height="6"/>
+                  <rect x="14"  y="22" width="20" height="4"/>
+                  <rect x="18"  y="32" width="12" height="2"/>
+                  <rect x="72"  y="18" width="22" height="4"/>
+                  <rect x="76"  y="22" width="16" height="3"/>
+                  <rect x="112" y="40" width="24" height="4"/>
+                  <rect x="116" y="44" width="16" height="2"/>
+                </g>
 
-<div class="pixel-divider"></div>
-<section class="experience-section" id="resume" data-aos="fade-up" data-aos-duration="1000">
-  <h2 class="section-title">My Work Experience</h2>
+                <!-- Pixel sun -->
+                <g class="hero-scene-sun" fill="#FFEEB0" shape-rendering="crispEdges">
+                  <rect x="146" y="30" width="20" height="20"/>
+                  <rect x="150" y="26" width="12" height="4"/>
+                  <rect x="150" y="50" width="12" height="4"/>
+                  <rect x="142" y="34" width="4"  height="12"/>
+                  <rect x="166" y="34" width="4"  height="12"/>
+                  <rect x="150" y="32" width="12" height="16" fill="#FFF6D8"/>
+                </g>
 
-  <div class="timeline">
-    <!-- Experience 1 -->
-    <div class="timeline-row">
-      <div class="timeline-left">
-        <h3>Smart India Hackathon (SIH)</h3>
-        <p>Team Leader • Mar 2024 – July 2024</p>
-      </div>
-      <div class="timeline-dot orange-dot"></div>
-      <div class="timeline-right">
-        <h4>Led a team of 6</h4>
-        <p>Secured 7th position in DTU inter-college round with a hospital management solution during SIH.</p>
-      </div>
-    </div>
+                <!-- Distant pixel mountain silhouette -->
+                <g fill="#4E2812" shape-rendering="crispEdges">
+                  <rect x="0"   y="72" width="12" height="24"/>
+                  <rect x="12"  y="66" width="8"  height="30"/>
+                  <rect x="20"  y="72" width="14" height="24"/>
+                  <rect x="34"  y="60" width="10" height="36"/>
+                  <rect x="44"  y="66" width="14" height="30"/>
+                  <rect x="58"  y="70" width="8"  height="26"/>
+                  <rect x="66"  y="62" width="12" height="34"/>
+                  <rect x="78"  y="70" width="10" height="26"/>
+                  <rect x="88"  y="66" width="14" height="30"/>
+                  <rect x="102" y="58" width="10" height="38"/>
+                  <rect x="112" y="68" width="12" height="28"/>
+                  <rect x="124" y="72" width="10" height="24"/>
+                  <rect x="134" y="66" width="14" height="30"/>
+                  <rect x="148" y="70" width="10" height="26"/>
+                  <rect x="158" y="64" width="12" height="32"/>
+                  <rect x="170" y="68" width="14" height="28"/>
+                  <rect x="184" y="72" width="16" height="24"/>
+                </g>
 
-    <!-- Experience 2 -->
-    <div class="timeline-row">
-      <div class="timeline-left">
-        <h3>Feat: The Career Institute</h3>
-        <p>Intern • June 2025 – July 2025</p>
-      </div>
-      <div class="timeline-dot dark-dot"></div>
-      <div class="timeline-right">
-        <h4>Backend Developer Intern</h4>
-        <p>Worked on developing REST APIs and integrating backend systems to support the web platform.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Mobile Version -->
-<section class="experience-section-mobile">
-  <h2 class="section-title">My Work Experience</h2>
+                <!-- Pixel tree tucked among the hills -->
+                <g shape-rendering="crispEdges">
+                  <rect x="34" y="84" width="3"  height="10" fill="#3A2510"/>
+                  <rect x="28" y="74" width="15" height="12" fill="#2F5A22"/>
+                  <rect x="26" y="78" width="19" height="4"  fill="#2F5A22"/>
+                </g>
 
-  <div class="experience-card">
-    <div class="experience-dot orange-dot"></div>
-    <h3>Smart India Hackathon (SIH)</h3>
-    <p class="exp-role">Team Leader • Mar 2024 – July 2024</p>
-    <h4>Led a team of 6</h4>
-    <p class="exp-desc">Secured 7th position in DTU inter-college round with a hospital management solution during SIH.</p>
-  </div>
+                <!-- Grass line -->
+                <rect x="0" y="94"  width="200" height="4"  fill="#5FB53A"/>
+                <rect x="0" y="98"  width="200" height="4"  fill="#4E8F2C"/>
 
-  <div class="experience-card">
-    <div class="experience-dot dark-dot"></div>
-    <h3>Feat: The Career Institute</h3>
-    <p class="exp-role">Intern • June 2025 – July 2025</p>
-    <h4>Backend Developer Intern</h4>
-    <p class="exp-desc">Worked on developing REST APIs and integrating backend systems to support the web platform.</p>
-  </div>
-</section>
-<!-- Mobile Version -->
-<!-- <section class="experience-section-mobile">
-  <h2 class="section-title">My Work Experience</h2>
+                <!-- Dirt underground with speckle texture -->
+                <rect x="0" y="102" width="200" height="18" fill="#7B4E24"/>
+                <g fill="#5C3A1B" shape-rendering="crispEdges">
+                  <rect x="6"   y="106" width="2" height="2"/>
+                  <rect x="24"  y="110" width="2" height="2"/>
+                  <rect x="42"  y="104" width="3" height="2"/>
+                  <rect x="60"  y="112" width="2" height="3"/>
+                  <rect x="80"  y="106" width="3" height="2"/>
+                  <rect x="102" y="110" width="2" height="2"/>
+                  <rect x="122" y="106" width="2" height="3"/>
+                  <rect x="140" y="112" width="3" height="2"/>
+                  <rect x="160" y="106" width="2" height="2"/>
+                  <rect x="180" y="110" width="3" height="2"/>
+                </g>
+                <!-- Sparse grass tufts on the horizon line -->
+                <g fill="#5FB53A" shape-rendering="crispEdges">
+                  <rect x="10"  y="92" width="1" height="2"/>
+                  <rect x="52"  y="92" width="1" height="2"/>
+                  <rect x="88"  y="92" width="2" height="2"/>
+                  <rect x="130" y="92" width="1" height="2"/>
+                  <rect x="168" y="92" width="2" height="2"/>
+                </g>
+              </svg>
+            </div>
+            <!-- Static image is the fallback: if Three.js fails, it stays visible.
+                 steve.js adds `is-ready` to #steveMount once WebGL has painted. -->
+            <picture class="hero-fallback">
+              <source type="image/webp" srcset="avatar.webp" />
+              <img class="hero-character" src="avatar.png" alt="Pixel-art avatar of Vansh" width="1024" height="1024" fetchpriority="high" decoding="async" />
+            </picture>
+            <div class="hero-3d" id="steveMount" aria-hidden="false">
+              <span class="hero-3d-hint" aria-hidden="true">Drag to spin</span>
+            </div>
+            <h1 class="hero-title">I'm Vansh,<br /><span class="hero-title-accent">AI Engineer</span></h1>
+          </div>
 
-  <div class="experience-card">
-    <div class="experience-dot orange-dot"></div>
-    <h3>Smart India Hackathon (SIH)</h3>
-    <p class="exp-role">Team Leader • Mar 2024 – July 2024</p>
-    <h4>Led a team of 6</h4>
-    <p class="exp-desc">Secured 7th position in DTU inter-college round with a hospital management solution during SIH.</p>
-  </div>
-
-  <div class="experience-card">
-    <div class="experience-dot dark-dot"></div>
-    <h3>Feat: The Career Institute</h3>
-    <p class="exp-role">Intern • June 2025 – July 2025</p>
-    <h4>Backend Developer Intern</h4>
-    <p class="exp-desc">Worked on developing REST APIs and integrating backend systems to support the web platform.</p>
-  </div>
-</section> -->
-<div class="pixel-divider"></div>
-<section class="projects-section" id="projects" data-aos="zoom-in" data-aos-duration="1000">
-  <h2 class="project-head">Let’s Have a Look at my <span class="highlight">Projects</span></h2>
-
-  <div class="project-container">
-    <button class="carousel-btn" onclick="prevProject()">&#8592;</button>
-    <div id="projectDisplay" class="project-card"></div>
-    <button class="carousel-btn" onclick="nextProject()">&#8594;</button>
-  </div>
-
-  <button  onclick="window.open('https://github.com/VanshTheJudged?tab=repositories', '_blank')" class="see-more">See More ↗</button>
-</section>
-<!-- ✅ Mobile Project Section -->
-<section class="projects-section-mobile" id="projects-mobile">
-  <h2 class="project-head">Let’s Have a Look at my <span class="highlight">Projects</span></h2>
-
-  <div class="mobile-project-slider">
-    <div class="mobile-project-card" id="mobileProjectDisplay">
-      <!-- JS will inject content here -->
-    </div>
-  </div>
-
-  <div class="mobile-nav-btns">
-    <button onclick="prevMobileProject()">&#8592;</button>
-    <button onclick="nextMobileProject()">&#8594;</button>
-  </div>
-
-  <button onclick="window.open('https://github.com/VanshTheJudged?tab=repositories', '_blank')" class="see-more">See More ↗</button>
-</section>
-
-
-<div class="pixel-divider"></div>
-<section class="proficiency-section" data-aos="fade-up" data-aos-duration="1000">
-  <div class="pickaxe-wrapper">
-    <!-- Left Pickaxe + Particles -->
-    <div class="pickaxe-group" data-aos="fade-right" data-aos-delay="600">
-      <img src="leftPick.png" class="pickaxe-left" alt="Pickaxe Left">
-      <div class="particles-left">
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-      </div>
-    </div>
-
-    <!-- Technical Proficiency Content -->
-    <div class="proficiency-content" data-aos="zoom-in-up" data-aos-delay="600">
-      <h2 class="section-title">My Technical Proficiency</h2>
-      <div class="proficiency-grid">
-        <!-- Frontend Card -->
-        <div class="proficiency-card">
-          <h3>Frontend Development</h3>
-          <p>11 months+ experience</p>
-          <div class="skill-bar"><div class="skill-label"><span>HTML</span><span class="percent">80%</span></div><div class="bar"><div style="width: 80%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>CSS</span><span class="percent">70%</span></div><div class="bar"><div style="width: 70%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>React</span><span class="percent">90%</span></div><div class="bar"><div style="width: 90%"></div></div></div>
+          <div class="hero-aside hero-aside--right">
+            <p class="hero-label">Currently</p>
+            <p class="hero-note">AI full-stack engineer at <strong>AiSolv</strong>, building agentic automations, MCP servers and retrieval pipelines over real company data. Final-year IT at DTU.</p>
+            <a class="btn btn--primary" href="#projects" data-magnetic>See my work</a>
+            <a class="btn btn--ghost" href="Resume.pdf" target="_blank" rel="noopener" download data-magnetic>Résumé ↓</a>
+          </div>
         </div>
 
-        <!-- Backend Card -->
-        <div class="proficiency-card">
-          <h3>Backend Development</h3>
-          <p>8 months+ experience</p>
-          <div class="skill-bar"><div class="skill-label"><span>Node.js</span><span class="percent">60%</span></div><div class="bar"><div style="width: 60%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>Express</span><span class="percent">50%</span></div><div class="bar"><div style="width: 50%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>MongoDB</span><span class="percent">90%</span></div><div class="bar"><div style="width: 90%"></div></div></div>
-        </div>
+        <a class="scroll-cue" href="#stats" aria-label="Scroll to content">
+          <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-block"></span></span>
+        </a>
+      </div>
+    </section>
 
-        <!-- Language Card -->
-        <div class="proficiency-card">
-          <h3>Languages</h3>
-          <p>12 months+ experience</p>
-          <div class="skill-bar"><div class="skill-label"><span>JavaScript</span><span class="percent">60%</span></div><div class="bar"><div style="width: 60%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>C++</span><span class="percent">80%</span></div><div class="bar"><div style="width: 80%"></div></div></div>
-          <div class="skill-bar"><div class="skill-label"><span>Python</span><span class="percent">80%</span></div><div class="bar"><div style="width: 80%"></div></div></div>
+    <!-- ══════════════════════════════ STATS ══════════════════════════════ -->
+    <section class="stats section" id="stats" aria-label="At a glance">
+      <div class="shell">
+        <ul class="stats-grid">
+          <li class="stat" data-reveal>
+            <span class="stat-value" data-count="1879">0</span>
+            <span class="stat-label">LeetCode Knight · top 5.24%</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-value" data-count="1900" data-suffix="+">0</span>
+            <span class="stat-label">Client docs in a live RAG pipeline</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-value" data-count="80" data-suffix="%">0</span>
+            <span class="stat-label">Manual data entry eliminated</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-value" data-count="9253">0</span>
+            <span class="stat-label">JEE Advanced AIR · 1.1M+ candidates</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ SKILLS ══════════════════════════════ -->
+    <section class="skills section" id="skills">
+      <div class="shell">
+        <header class="section-head">
+          <h2 class="section-title" data-split>My <span class="accent">Skills</span></h2>
+          <p class="section-sub">What I'm great at, and where I bring value.</p>
+        </header>
+
+        <div class="skills-grid" id="skillsGrid">
+          <article class="skill-card" data-tilt data-reveal>
+            <div class="skill-media">
+              <!-- Pixel-grid SVG icons: no baked-in text, theme-aware, crisp at any size. -->
+              <svg class="skill-icon" viewBox="0 0 24 24" role="img" aria-label="Agent">
+                <rect x="11" y="2" width="2" height="3" />
+                <rect x="9"  y="1" width="6" height="2" />
+                <rect x="4"  y="6" width="16" height="13" />
+                <rect class="skill-icon-eye" x="7"  y="9"  width="3" height="3" />
+                <rect class="skill-icon-eye" x="14" y="9"  width="3" height="3" />
+                <rect class="skill-icon-eye" x="8"  y="15" width="8" height="2" />
+                <rect x="1"  y="9" width="2" height="6" />
+                <rect x="21" y="9" width="2" height="6" />
+              </svg>
+            </div>
+            <div class="skill-body">
+              <h3 class="skill-title">AI &amp; Agents</h3>
+              <p class="skill-copy">Agents that pick their own tools, and retrieval that actually finds the right clause.</p>
+              <ul class="chip-row">
+                <li class="chip">LLM Agents</li><li class="chip">RAG</li><li class="chip">MCP</li>
+                <li class="chip">LangChain</li><li class="chip">LangMem</li><li class="chip">Mem0</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="skill-card" data-tilt data-reveal>
+            <div class="skill-media">
+              <svg class="skill-icon" viewBox="0 0 24 24" role="img" aria-label="Server rack">
+                <rect x="3" y="3"  width="18" height="5" />
+                <rect x="3" y="10" width="18" height="5" />
+                <rect x="3" y="17" width="18" height="5" />
+                <rect class="skill-icon-eye" x="5" y="5"  width="2" height="1" />
+                <rect class="skill-icon-eye" x="5" y="12" width="2" height="1" />
+                <rect class="skill-icon-eye" x="5" y="19" width="2" height="1" />
+                <rect class="skill-icon-eye" x="14" y="5"  width="5" height="1" />
+                <rect class="skill-icon-eye" x="14" y="12" width="5" height="1" />
+                <rect class="skill-icon-eye" x="14" y="19" width="5" height="1" />
+              </svg>
+            </div>
+            <div class="skill-body">
+              <h3 class="skill-title">Backend &amp; APIs</h3>
+              <p class="skill-copy">REST services and automation pipelines that keep running when nobody is watching.</p>
+              <ul class="chip-row">
+                <li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Flask</li>
+                <li class="chip">REST APIs</li><li class="chip">Docker</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="skill-card" data-tilt data-reveal>
+            <div class="skill-media">
+              <svg class="skill-icon" viewBox="0 0 24 24" role="img" aria-label="Data grid">
+                <rect x="2"  y="2"  width="9" height="9" />
+                <rect x="13" y="2"  width="9" height="9" />
+                <rect x="2"  y="13" width="9" height="9" />
+                <rect x="13" y="13" width="9" height="9" />
+                <rect class="skill-icon-eye" x="4"  y="4"  width="5" height="2" />
+                <rect class="skill-icon-eye" x="4"  y="7"  width="3" height="2" />
+                <rect class="skill-icon-eye" x="15" y="4"  width="3" height="5" />
+                <rect class="skill-icon-eye" x="4"  y="15" width="3" height="5" />
+                <rect class="skill-icon-eye" x="15" y="15" width="5" height="2" />
+                <rect class="skill-icon-eye" x="15" y="18" width="3" height="2" />
+              </svg>
+            </div>
+            <div class="skill-body">
+              <h3 class="skill-title">Data &amp; Core CS</h3>
+              <p class="skill-copy">Vector stores for meaning, relational stores for truth, and the fundamentals under both.</p>
+              <ul class="chip-row">
+                <li class="chip">ChromaDB</li><li class="chip">SQL</li><li class="chip">SQLite</li>
+                <li class="chip">DSA</li><li class="chip">DBMS</li><li class="chip">System Design</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Right Pickaxe + Particles -->
-    <div class="pickaxe-group" data-aos="fade-left" data-aos-delay="600">
-      <img src="rightPick.png" class="pickaxe-right" alt="Pickaxe Right">
-      <div class="particles-right">
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ EXPERIENCE ══════════════════════════════ -->
+    <section class="experience section" id="experience">
+      <div class="shell">
+        <header class="section-head">
+          <h2 class="section-title" data-split>Work <span class="accent">Experience</span></h2>
+          <p class="section-sub">Where I've been putting the hours in.</p>
+        </header>
+
+        <ol class="timeline" id="timeline">
+          <span class="timeline-rail" aria-hidden="true"><span class="timeline-rail-fill" id="timelineFill"></span></span>
+
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <h3 class="timeline-org">AiSolv</h3>
+              <p class="timeline-role">AI Full Stack Engineer Intern</p>
+              <p class="timeline-date">Mar 2026 — Aug 2026 <span class="badge-now">Current</span></p>
+            </div>
+            <div class="timeline-body">
+              <h4>Agentic automation over real company data</h4>
+              <ul class="timeline-points">
+                <li>Automated CRM workflows across 7 tools — Instantly, Close CRM, Calendly, Zoom, Git and Slack — cutting data-entry time by 80%.</li>
+                <li>Streamlined pre- and post-call operations with automated Zoom setup, system checks and deal-status updates, processing 500+ leads/month and saving ~5 hrs/week.</li>
+                <li>Connected 3+ external data sources into ChatGPT through custom MCP servers, surfacing 50+ company profiles inside the chat interface.</li>
+                <li>Engineered a RAG pipeline over 1,900 client documents for precise semantic search across the team's domain knowledge.</li>
+                <li>Designed a pagination-ready backend handling 1,000+ records with sub-second loads, cutting context-switching by 60%.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-meta">
+              <h3 class="timeline-org">FEAT</h3>
+              <p class="timeline-role">Backend Development Intern</p>
+              <p class="timeline-date">Jun 2025 — Jul 2025</p>
+            </div>
+            <div class="timeline-body">
+              <h4>REST APIs in production</h4>
+              <ul class="timeline-points">
+                <li>Developed 6+ RESTful APIs powering login, video access and registration flows for 500+ active students.</li>
+                <li>Collaborated with 3 developers on backend integration, cutting sync issues by 40%.</li>
+                <li>Validated all 6 endpoints in Postman, covering auth flows and edge cases to catch bugs before release.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
       </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ PROJECTS ══════════════════════════════ -->
+    <section class="projects section" id="projects">
+      <div class="shell">
+        <header class="section-head">
+          <h2 class="section-title" data-split>Selected <span class="accent">Projects</span></h2>
+          <p class="section-sub">Agentic systems I've built and shipped end to end.</p>
+        </header>
+      </div>
+
+      <!-- Pinned + scrubbed horizontally on desktop; scroll-snap carousel on mobile -->
+      <div class="projects-viewport" id="projectsViewport">
+        <div class="projects-track" id="projectsTrack">
+          <!-- rendered from data.js -->
+        </div>
+      </div>
+
+      <div class="shell">
+        <div class="projects-footer">
+          <div class="projects-dots" id="projectsDots" role="tablist" aria-label="Project navigation"></div>
+          <a class="btn btn--primary" href="https://github.com/VanshTheJudged?tab=repositories" target="_blank" rel="noopener" data-magnetic>
+            See all repositories ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ PROFICIENCY ══════════════════════════════ -->
+    <section class="proficiency section" id="proficiency">
+      <div class="shell">
+        <header class="section-head">
+          <h2 class="section-title" data-split>Technical <span class="accent">Proficiency</span></h2>
+          <p class="section-sub">Mining away at these, one commit at a time.</p>
+        </header>
+
+        <div class="proficiency-stage">
+          <div class="pickaxe-group pickaxe-group--left" aria-hidden="true">
+            <!-- Pixel-art SVG pickaxe. Replaces the soft 3D-render PNG, which
+                 always looked blurry at display size no matter the filtering.
+                 SVG scales crisply forever, ships as a handful of KB, and
+                 matches the site's blocky aesthetic exactly. -->
+            <svg class="pickaxe" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Golden pickaxe">
+              <!-- Dark outline pixels -->
+              <g fill="#3E2611">
+                <rect x="10" y="1" width="3" height="1"/>
+                <rect x="9" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/>
+                <rect x="8" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/>
+                <rect x="7" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/>
+                <rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/>
+                <rect x="4" y="6" width="1" height="1"/><rect x="9" y="6" width="2" height="1"/>
+                <rect x="4" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/>
+                <rect x="3" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/>
+                <rect x="2" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/>
+                <rect x="1" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/>
+                <rect x="0" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/>
+                <rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/>
+                <rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+                <rect x="1" y="14" width="1" height="1"/>
+              </g>
+              <!-- Gold bright -->
+              <g fill="#FBD03A">
+                <rect x="10" y="2" width="3" height="1"/>
+                <rect x="9" y="3" width="4" height="1"/>
+                <rect x="8" y="4" width="4" height="1"/>
+                <rect x="7" y="5" width="4" height="1"/>
+                <rect x="5" y="6" width="4" height="1"/>
+              </g>
+              <!-- Gold shadow (lower half of the head) -->
+              <g fill="#C79B22">
+                <rect x="12" y="4" width="1" height="1"/>
+                <rect x="11" y="5" width="1" height="1"/>
+                <rect x="9" y="5" width="1" height="1"/>
+                <rect x="5" y="7" width="3" height="1"/>
+                <rect x="4" y="8" width="3" height="1"/>
+              </g>
+              <!-- Wood handle -->
+              <g fill="#8B5F32">
+                <rect x="4" y="9" width="2" height="1"/>
+                <rect x="3" y="10" width="2" height="1"/>
+                <rect x="2" y="11" width="2" height="1"/>
+                <rect x="1" y="12" width="2" height="1"/>
+                <rect x="1" y="13" width="1" height="1"/>
+              </g>
+              <!-- Wood highlight -->
+              <g fill="#A6763A">
+                <rect x="5" y="9" width="1" height="1"/>
+                <rect x="4" y="10" width="1" height="1"/>
+                <rect x="3" y="11" width="1" height="1"/>
+                <rect x="2" y="12" width="1" height="1"/>
+              </g>
+            </svg>
+            <div class="particles">
+              <span class="particle"></span><span class="particle"></span>
+              <span class="particle"></span><span class="particle"></span>
+            </div>
+          </div>
+
+          <div class="proficiency-grid">
+            <article class="proficiency-card" data-reveal>
+              <h3>Languages</h3>
+              <ul class="chip-row">
+                <li class="chip">Java</li><li class="chip">Python</li><li class="chip">SQL</li>
+              </ul>
+            </article>
+
+            <article class="proficiency-card" data-reveal>
+              <h3>AI &amp; Machine Learning</h3>
+              <ul class="chip-row">
+                <li class="chip">LLM Agents</li><li class="chip">RAG</li><li class="chip">MCP</li>
+                <li class="chip">Prompt Engineering</li><li class="chip">LangChain</li>
+                <li class="chip">LangMem</li><li class="chip">Mem0</li>
+              </ul>
+            </article>
+
+            <article class="proficiency-card" data-reveal>
+              <h3>Backend &amp; Web</h3>
+              <ul class="chip-row">
+                <li class="chip">REST APIs</li><li class="chip">FastAPI</li>
+                <li class="chip">Flask</li><li class="chip">Streamlit</li>
+              </ul>
+            </article>
+
+            <article class="proficiency-card" data-reveal>
+              <h3>Databases</h3>
+              <ul class="chip-row">
+                <li class="chip">SQL &amp; NoSQL</li><li class="chip">Vector DBs</li>
+                <li class="chip">ChromaDB</li><li class="chip">SQLite</li>
+              </ul>
+            </article>
+
+            <article class="proficiency-card" data-reveal>
+              <h3>Core CS</h3>
+              <ul class="chip-row">
+                <li class="chip">DSA</li><li class="chip">DBMS</li><li class="chip">Operating Systems</li>
+                <li class="chip">Computer Networks</li><li class="chip">OOP</li>
+                <li class="chip">System Design</li><li class="chip">Agentic Engineering</li>
+              </ul>
+            </article>
+
+            <article class="proficiency-card" data-reveal>
+              <h3>DevOps, Tools &amp; Analytics</h3>
+              <ul class="chip-row">
+                <li class="chip">Docker</li><li class="chip">Git</li><li class="chip">Postman</li>
+                <li class="chip">Cursor</li><li class="chip">Power BI</li>
+                <li class="chip">CRM Automation</li><li class="chip">UTM Tracking</li>
+                <li class="chip">Google Analytics</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="pickaxe-group pickaxe-group--right" aria-hidden="true">
+            <!-- Mirrored via inner <g> so the .pickaxe element itself stays
+                 free for the rotation transforms GSAP drives during swing. -->
+            <svg class="pickaxe" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Golden pickaxe">
+              <g transform="translate(16 0) scale(-1 1)">
+                <g fill="#3E2611">
+                  <rect x="10" y="1" width="3" height="1"/>
+                  <rect x="9" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/>
+                  <rect x="8" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/>
+                  <rect x="7" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/>
+                  <rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/>
+                  <rect x="4" y="6" width="1" height="1"/><rect x="9" y="6" width="2" height="1"/>
+                  <rect x="4" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/>
+                  <rect x="3" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/>
+                  <rect x="2" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/>
+                  <rect x="1" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/>
+                  <rect x="0" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/>
+                  <rect x="0" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/>
+                  <rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/>
+                  <rect x="1" y="14" width="1" height="1"/>
+                </g>
+                <g fill="#FBD03A">
+                  <rect x="10" y="2" width="3" height="1"/>
+                  <rect x="9" y="3" width="4" height="1"/>
+                  <rect x="8" y="4" width="4" height="1"/>
+                  <rect x="7" y="5" width="4" height="1"/>
+                  <rect x="5" y="6" width="4" height="1"/>
+                </g>
+                <g fill="#C79B22">
+                  <rect x="12" y="4" width="1" height="1"/>
+                  <rect x="11" y="5" width="1" height="1"/>
+                  <rect x="9" y="5" width="1" height="1"/>
+                  <rect x="5" y="7" width="3" height="1"/>
+                  <rect x="4" y="8" width="3" height="1"/>
+                </g>
+                <g fill="#8B5F32">
+                  <rect x="4" y="9" width="2" height="1"/>
+                  <rect x="3" y="10" width="2" height="1"/>
+                  <rect x="2" y="11" width="2" height="1"/>
+                  <rect x="1" y="12" width="2" height="1"/>
+                  <rect x="1" y="13" width="1" height="1"/>
+                </g>
+                <g fill="#A6763A">
+                  <rect x="5" y="9" width="1" height="1"/>
+                  <rect x="4" y="10" width="1" height="1"/>
+                  <rect x="3" y="11" width="1" height="1"/>
+                  <rect x="2" y="12" width="1" height="1"/>
+                </g>
+              </g>
+            </svg>
+            <div class="particles">
+              <span class="particle"></span><span class="particle"></span>
+              <span class="particle"></span><span class="particle"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ EDUCATION & ACHIEVEMENTS ══════════════════════════════ -->
+    <section class="credentials section" id="education">
+      <div class="shell">
+        <header class="section-head">
+          <h2 class="section-title" data-split>Education &amp; <span class="accent">Achievements</span></h2>
+          <p class="section-sub">The paperwork and the scoreboards.</p>
+        </header>
+
+        <div class="credentials-grid">
+          <article class="cred-card" data-reveal>
+            <h3 class="cred-heading">Education</h3>
+            <ul class="cred-list">
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">Delhi Technological University</span>
+                  <span class="cred-score">CGPA 7.64</span>
+                </div>
+                <p class="cred-meta">B.Tech, Information Technology · 2023 — 2027 (expected)</p>
+              </li>
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">Rising Star Academy</span>
+                  <span class="cred-score">87.2%</span>
+                </div>
+                <p class="cred-meta">Class XII, CBSE · 2023</p>
+              </li>
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">Rising Star Academy</span>
+                  <span class="cred-score">92%</span>
+                </div>
+                <p class="cred-meta">Class X, CBSE · 2021</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="cred-card" data-reveal>
+            <h3 class="cred-heading">Achievements</h3>
+            <ul class="cred-list">
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">
+                    <a href="https://leetcode.com/u/Vtaper/" target="_blank" rel="noopener">LeetCode Knight ↗</a>
+                  </span>
+                  <span class="cred-score">1,879</span>
+                </div>
+                <p class="cred-meta">Top 5.24% globally</p>
+              </li>
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">
+                    <a href="https://codolio.com/profile/VanshTheJudged" target="_blank" rel="noopener">Codolio ↗</a>
+                  </span>
+                  <span class="cred-score">#6,429</span>
+                </div>
+                <p class="cred-meta">Ranked among users worldwide</p>
+              </li>
+              <li>
+                <div class="cred-row">
+                  <span class="cred-name">JEE Advanced</span>
+                  <span class="cred-score">AIR 9,253</span>
+                </div>
+                <p class="cred-meta">95.47 percentile in JEE Main · 1.1M+ candidates</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════ CONTACT ══════════════════════════════ -->
+    <section class="contact section" id="contact">
+      <div class="shell">
+        <div class="contact-grid">
+          <div class="contact-form-col">
+            <h2 class="section-title" data-split>Let's <span class="accent">Connect</span></h2>
+            <p class="section-sub">Want to collaborate, hire, or just say hi? Drop a message.</p>
+
+            <form class="contact-form" action="https://formspree.io/f/xdkzyevv" method="POST">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" placeholder="Steve" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="email">Your email</label>
+                <input type="email" id="email" name="email" placeholder="steve@example.com" required autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="message">Your message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about your idea…" required></textarea>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit" data-sound data-magnetic>Send message</button>
+            </form>
+          </div>
+
+          <aside class="contact-card-col">
+            <figure class="contact-card">
+              <picture>
+                <source type="image/webp" srcset="Contact.webp" />
+                <img src="Contact.jpg" alt="Vansh's workspace" width="2534" height="1024" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>
+                <p class="contact-quote">“I build ideas with code — tell me yours.”</p>
+                <p class="contact-attrib">— Vansh, Software Developer</p>
+              </figcaption>
+            </figure>
+
+            <ul class="contact-links">
+              <li><a href="mailto:vanshk970@gmail.com">Email ↗</a></li>
+              <li><a href="https://github.com/VanshTheJudged" target="_blank" rel="noopener">GitHub ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/vansh-kumar-a8a196307" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="https://leetcode.com/u/Vtaper/" target="_blank" rel="noopener">LeetCode ↗</a></li>
+              <li><a href="https://codolio.com/profile/VanshTheJudged" target="_blank" rel="noopener">Codolio ↗</a></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p class="footer-brand">Vansh<span class="accent">.</span></p>
+      <p class="footer-note">Built by hand with HTML, CSS &amp; JavaScript. No frameworks were harmed.</p>
+      <p class="footer-copy">© <span id="year">2026</span> Vansh Kumar</p>
     </div>
-  </div>
-</section>
-<div class="pixel-divider"></div>
+  </footer>
 
-<section class="contact-modern">
-  <div class="contact-left">
-    <h2>Let’s Connect</h2>
-    <p class="form-subtext">Want to collaborate or say hi? Drop your message below.</p>
+  <!-- ══════════════════════════════ FLOATING CONTROLS ══════════════════════════════ -->
+  <div class="floating-controls">
+    <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Enable click sounds" title="Click sounds">
+      <span class="sound-icon" aria-hidden="true">🔇</span>
+    </button>
 
-    <!-- ✅ Added action + method -->
-    <form class="contact-form" action="https://formspree.io/f/xdkzyevv" method="POST">
-      
-      <!-- Your Name -->
-      <input type="text" name="name" placeholder="Your Name" required />
-      
-      <!-- ✅ Email Field -->
-      <input type="email" name="email" placeholder="Your Email" required />
-      
-      <!-- Message -->
-      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-
-      <!-- Submit -->
-      <button type="submit">Send Message</button>
-    </form>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
+      <!-- JS swaps this src, so it can't use <picture>; falls back to PNG if WebP fails. -->
+      <img id="themeToggleImg" src="BlackEnder.webp" alt="" width="1024" height="1536" decoding="async"
+           onerror="this.onerror=null;this.src=this.src.replace('.webp','.png');" />
+    </button>
   </div>
 
-  <!-- ✅ This stays unchanged -->
-  <div class="contact-right">
-    <div class="glass-effect">
-      <img src="Contact.jpg" alt="Vansh Display" class="glass-image" />
-      <p>"I build ideas with code — tell me yours."</p>
-      <span class="glass-quote">– Vansh, Software Dev</span>
-    </div>
-  </div>
-</section>
+  <audio id="clickSound" src="ButtonClick.wav" preload="none"></audio>
 
-<script src="script.js"></script>
-
-<!-- Floating Enderman Toggle -->
-<div id="endermanToggle" onclick="toggleDarkMode()">
-  <img id="endermanImg" src="BlackEnder.png" alt="Enderman Toggle">
-</div>
-
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init();
-</script>
-<audio id="clickSound" src="ButtonClick.wav" preload="auto"></audio>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="animations.js" defer></script>
+  <script src="steve.js" defer></script>
 </body>
 </html>
